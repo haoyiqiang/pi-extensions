@@ -3,6 +3,7 @@
 Shared foundation for Pi extensions:
 
 - portable JSON configuration I/O (`src/config.ts`);
+- core-shaped one-off model requests (`@kevinhao/pi-utils/model-request`);
 - deterministic test fixtures (`createExtensionRegistrationHarness`, temp-directory isolation, and the `@kevinhao/pi-utils/rpiv` Pi/UI/session helpers).
 
 The package replaces the former `pi-extensions-config`, `pi-extensions-i18n`, and `@maplezzk/pi-test-utils` packages.
@@ -39,6 +40,23 @@ const current = readJsonObject(path) ?? {};
 updateJsonObjectAtomic(path, (config) => {
   config.enabled = true;
 });
+```
+
+## Model requests
+
+`src/model-request.ts` sends a one-off model request for extensions that cannot reuse the agent loop (naming, recapping, judging, distilling). It goes through `ctx.modelRegistry`, so auth, provider lookup, configured provider headers, and the auth `baseUrl` all stay with Pi core, and it adds the one piece the registry leaves to the caller — the provider session id:
+
+- opencode / opencode-go need `x-opencode-session`; the pi-ai opencode provider adds it whenever the request carries `sessionId`, so the requester passes the session id for these models only;
+- `openai-codex-responses` keeps per-session resources, so a side request gets its own id and releases it afterwards instead of reusing the conversation;
+- every other provider receives no `sessionId`, keeping its default behavior (no OpenRouter session affinity, no cache routing changes).
+
+The transport is a parameter: the registry by default, or any completion with the same shape (tests, custom transports).
+
+```ts
+import { createModelRequester } from "@kevinhao/pi-utils/model-request";
+
+const request = createModelRequester(ctx);
+const reply = await request(model, { messages }, { maxTokens: 256, signal });
 ```
 
 ## Text

@@ -1,11 +1,12 @@
 {
   "name": "@kevinhao/pi-utils",
   "version": "0.1.1",
-  "description": "Shared portable config I/O and deterministic test fixtures for Pi extensions",
+  "description": "Shared foundation for Pi extensions: portable config I/O, core-shaped model requests, and deterministic test fixtures",
   "type": "module",
   "main": "./index.ts",
   "exports": {
     ".": "./index.ts",
+    "./model-request": "./src/model-request.ts",
     "./rpiv": "./src/rpiv/index.ts",
     "./package.json": "./package.json"
   },
@@ -45,9 +46,12 @@
     "coding-agent"
   ],
   "peerDependencies": {
+    "@earendil-works/pi-agent-core": ">=0.87.1",
+    "@earendil-works/pi-ai": ">=0.80.0",
     "@earendil-works/pi-coding-agent": ">=0.80.0"
   },
   "devDependencies": {
+    "@earendil-works/pi-agent-core": "0.87.1",
     "@earendil-works/pi-ai": "0.87.1",
     "@earendil-works/pi-coding-agent": "0.87.1",
     "@types/node": "24.12.4",
