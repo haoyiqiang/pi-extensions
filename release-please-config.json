@@ -10,8 +10,8 @@
     "packages/pi-web-search": {},
     "packages/pi-spark": {},
     "packages/pi-subagent": {},
-    "packages/pi-gen-ui": {},
+    "packages/pi-ui": {},
     "packages/pi-distill": {},
-    "packages/pi-auto-goal": {}
+    "packages/pi-goal": {}
   }
 }

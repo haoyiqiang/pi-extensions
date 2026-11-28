@@ -3,7 +3,7 @@
   "packages/pi-web-search": "1.7.0",
   "packages/pi-spark": "0.30.0",
   "packages/pi-subagent": "1.2.2",
-  "packages/pi-gen-ui": "0.2.0",
+  "packages/pi-ui": "0.2.0",
   "packages/pi-distill": "1.10.2",
-  "packages/pi-auto-goal": "0.7.0"
+  "packages/pi-goal": "0.7.0"
 }
