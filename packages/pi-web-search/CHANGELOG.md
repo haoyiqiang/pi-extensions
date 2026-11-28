@@ -11,6 +11,15 @@
 - Restored OpenCode session headers, Copilot Anthropic Bearer auth, Azure endpoint/key/deployment handling, and explicit API-key Vertex Express support for native Vertex models.
 - Added deterministic regression tests for the repaired paths.
 
+## [1.7.1](https://github.com/haoyiqiang/pi-extensions/compare/pi-web-search-v1.7.0...pi-web-search-v1.7.1) (2026-11-28)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @kevinhao/pi-utils bumped from ^0.1.0 to ^0.2.0
+
 ## [1.7.0](https://github.com/haoyiqiang/pi-extensions/compare/pi-web-search-v1.6.0...pi-web-search-v1.7.0) (2026-10-29)
 
 
