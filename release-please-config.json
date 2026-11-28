@@ -9,6 +9,9 @@
     "packages/pi-utils": {},
     "packages/pi-web-search": {},
     "packages/pi-spark": {},
-    "packages/pi-subagent": {}
+    "packages/pi-subagent": {},
+    "packages/pi-gen-ui": {},
+    "packages/pi-distill": {},
+    "packages/pi-auto-goal": {}
   }
 }

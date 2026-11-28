@@ -11,12 +11,17 @@ const PACKAGE_LAYERS = new Map([
   ["@kevinhao/pi-spark", "product"],
   ["@kevinhao/pi-web-search", "capability"],
   ["@kevinhao/pi-subagent", "capability"],
+  ["@kevinhao/pi-gen-ui", "capability"],
+  ["@kevinhao/pi-distill", "capability"],
+  ["@kevinhao/pi-auto-goal", "capability"],
 ]);
 
 const ALLOWED_WORKSPACE_EDGES = new Set([
   "@kevinhao/pi-spark -> @kevinhao/pi-utils",
   "@kevinhao/pi-web-search -> @kevinhao/pi-utils",
   "@kevinhao/pi-subagent -> @kevinhao/pi-utils",
+  "@kevinhao/pi-distill -> @kevinhao/pi-utils",
+  "@kevinhao/pi-auto-goal -> @kevinhao/pi-utils",
 ]);
 
 const errors = [];

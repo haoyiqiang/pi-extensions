@@ -118,6 +118,9 @@ jobs:
           - dir: packages/pi-web-search
           - dir: packages/pi-spark
           - dir: packages/pi-subagent
+          - dir: packages/pi-gen-ui
+          - dir: packages/pi-distill
+          - dir: packages/pi-auto-goal
     steps:
       - uses: actions/checkout@v4
 

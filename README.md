@@ -13,12 +13,15 @@ Published packages are independently installable from npm. Each package owns its
 
 | Package | Description | Documentation |
 | --- | --- | --- |
-| [`@kevinhao/pi-spark`](./packages/pi-spark) | Owns the compact editor/footer TUI, clean transcript folding, provider credits, model presets, idle recaps, metrics, session/terminal naming, and the `#` resource picker. | [English](./packages/pi-spark/README.md) · [中文](./packages/pi-spark/README.zh-CN.md) |
-| [`@kevinhao/pi-utils`](./packages/pi-utils) | Library for portable JSON config I/O and deterministic test fixtures. Not a Pi extension. | [English](./packages/pi-utils/README.md) · [中文](./packages/pi-utils/README.zh-CN.md) |
+| [`@kevinhao/pi-spark`](./packages/pi-spark) | Owns the compact editor/footer TUI, compact tool rendering and diffs, clean transcript folding, provider credits, model presets, idle recaps, metrics, session/terminal naming, and the `#` resource picker. | [English](./packages/pi-spark/README.md) · [中文](./packages/pi-spark/README.zh-CN.md) |
+| [`@kevinhao/pi-utils`](./packages/pi-utils) | Library for portable JSON config I/O, core-shaped one-off model requests, and deterministic test fixtures. Not a Pi extension. | [English](./packages/pi-utils/README.md) · [中文](./packages/pi-utils/README.zh-CN.md) |
 | [`@kevinhao/pi-web-search`](./packages/pi-web-search) | Combines LLM built-in web search, independent Search APIs, Gemini/Vertex URL Context, bounded web fetching, and opt-in GitHub repository extraction. | [English](./packages/pi-web-search/README.md) · [中文](./packages/pi-web-search/README.zh-CN.md) |
 | [`@kevinhao/pi-subagent`](./packages/pi-subagent) | Runs persistent subagents in detached tmux sessions; a bordered status box above the editor tracks them and `/subagent` attaches to one. | [English](./packages/pi-subagent/README.md) · [中文](./packages/pi-subagent/README.zh-CN.md) |
+| [`@kevinhao/pi-gen-ui`](./packages/pi-gen-ui) | Renders json-render specs as native terminal panels through the `render_ui` and `compose_ui` tools, with a `/config:gen-ui` panel. | [English](./packages/pi-gen-ui/README.md) · [中文](./packages/pi-gen-ui/README.zh-CN.md) |
+| [`@kevinhao/pi-auto-goal`](./packages/pi-auto-goal) | Judges every agent stop with a second model (`agent_settled` + judge model) and injects a system continuation directive when the stop is premature; `/config:auto-goal` sets it up. | [English](./packages/pi-auto-goal/README.md) · [中文](./packages/pi-auto-goal/README.zh-CN.md) |
+| [`@kevinhao/pi-distill`](./packages/pi-distill) | Distills verbose tool output through the caller's `outputRequest`, keeping facts and spending context on decisions, with a `/config:distill` panel. | [English](./packages/pi-distill/README.md) · [中文](./packages/pi-distill/README.zh-CN.md) |
 
-Shared libraries are published for feature-package dependencies. [`@kevinhao/pi-utils`](./packages/pi-utils) is a library, not a Pi extension. It owns portable JSON config I/O and deterministic test fixtures.
+Shared libraries are published for feature-package dependencies. [`@kevinhao/pi-utils`](./packages/pi-utils) is a library, not a Pi extension. It owns portable JSON config I/O, core-shaped model requests, and deterministic test fixtures.
 
 > `pi-naming` is now part of `pi-spark`. Remove the old standalone extension before reloading; Spark reads its old config only when `spark.json` does not define `naming`. See [migration instructions](./packages/pi-spark/README.md#migrating-from-pi-naming).
 
