@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "model": "",
+  "minChars": 200,
+  "maxChars": 100000,
+  "maxOutputChars": 10000,
+  "timeoutSeconds": 10,
+  "timeoutRetryCount": 1,
+  "errorRetryCount": 1,
+  "missedCompressionRatio": 10,
+  "summarizeErrors": true,
+  "tools": {},
+  "render": {
+    "enabled": true,
+    "showPrompt": true,
+    "showResult": true
+  }
+}
