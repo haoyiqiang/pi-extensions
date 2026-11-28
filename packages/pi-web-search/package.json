@@ -1,6 +1,6 @@
 {
   "name": "@kevinhao/pi-web-search",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Lightweight LLM and API web search, URL context, and web fetch tools for Pi",
   "type": "module",
   "main": "./index.ts",
@@ -55,7 +55,7 @@
   ],
   "dependencies": {
     "undici": "^7.29.1",
-    "@kevinhao/pi-utils": "^0.1.0"
+    "@kevinhao/pi-utils": "^0.2.0"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": ">=0.80.0",

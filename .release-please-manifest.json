@@ -1,9 +1,9 @@
 {
-  "packages/pi-utils": "0.1.1",
-  "packages/pi-web-search": "1.7.0",
-  "packages/pi-spark": "0.30.0",
+  "packages/pi-utils": "0.2.0",
+  "packages/pi-web-search": "1.7.1",
+  "packages/pi-spark": "0.31.0",
   "packages/pi-subagent": "1.2.2",
   "packages/pi-ui": "0.2.0",
-  "packages/pi-distill": "1.10.2",
-  "packages/pi-goal": "0.7.0"
+  "packages/pi-distill": "1.11.0",
+  "packages/pi-goal": "0.7.1"
 }

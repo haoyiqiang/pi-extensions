@@ -1,6 +1,6 @@
 {
   "name": "@kevinhao/pi-distill",
-  "version": "1.10.2",
+  "version": "1.11.0",
   "description": "Pi tool-output distillation with file-first configuration",
   "type": "module",
   "main": "./index.ts",
@@ -58,7 +58,7 @@
     "@earendil-works/pi-tui": ">=0.80.0"
   },
   "dependencies": {
-    "@kevinhao/pi-utils": "^0.1.1"
+    "@kevinhao/pi-utils": "^0.2.0"
   },
   "devDependencies": {
     "@earendil-works/pi-ai": "0.87.1",
