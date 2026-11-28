@@ -2,7 +2,8 @@ import { convertToLlm, serializeConversation } from "@earendil-works/pi-coding-a
 
 import { clearRecapWidget, setRecapLoadingWidget, setRecapTextWidget } from "./widget";
 import { sanitizeText } from "../../utils/format";
-import { completeBackground, resolveModelSettings } from "../../utils/model";
+import { resolveModelSettings } from "../../utils/model";
+import { createModelRequester } from "@kevinhao/pi-utils/model-request";
 
 import type { Api, Model, ModelThinkingLevel, Usage } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
@@ -82,7 +83,7 @@ export class RecapManager {
   }
 
   private async generate(ctx: ExtensionContext, model: Model<Api>, thinkingLevel: ModelThinkingLevel, signal: AbortSignal): Promise<{ content: string; usage: Usage }> {
-    const response = await completeBackground(ctx, model, {
+    const response = await createModelRequester(ctx)(model, {
       systemPrompt: SYSTEM_PROMPT,
       messages: [{
         role: "user",

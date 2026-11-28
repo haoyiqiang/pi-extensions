@@ -78,6 +78,20 @@ Clean mode collapses an entire agent run into one duration header, leaving the f
 - Set `cleanMode` to `false` to disable all folding. An existing `extensions/pi-clean-mode/config.json` is read only when `spark.json` does not set `cleanMode`.
 - Remove `npm:pi-clean-mode` if it is still installed, or its commands and shortcuts will conflict.
 
+### Tool display
+
+Tool calls render in a compact, OpenCode-inspired style. This feature is vendored from [pi-tool-display](https://github.com/MasuRii/pi-tool-display) (MIT) and lives in `src/features/tool-display`.
+
+- `read`, `grep`, `find`, `ls`, `bash`, `edit`, and `write` get compact call headers and configurable result modes.
+- Edit and write diffs support split or unified layouts, line numbers, bounded expanded output, and narrow-pane width clamping.
+- MCP-style tools and noisy extension tools can opt into the same rendering through `customToolOverrides`.
+- Other extensions can apply the same rendering without depending on load order: `import { decorateToolForDisplay } from "@kevinhao/pi-spark/tool-display-api-consumer"`. Decorations made before Spark loads are queued and drained later.
+- Thinking labels and a bordered native user message box are optional.
+- Run `/config:spark` → Tool display for common modes, presets, per-tool ownership, diff layout, and the native user box. Use the JSON editor for `customToolOverrides` and advanced fields.
+- Set `toolDisplay` to `false` to disable the feature. Tool ownership changes require `/reload`.
+- Remove `npm:pi-tool-display` before reloading Spark; running both registers duplicate tool overrides. When spark config has no `toolDisplay` section, Spark reads the old `extensions/pi-tool-display/config.json` once as a read-only fallback.
+- Clean mode and tool display compose: clean mode decides which rows are visible, while tool display styles the rows that are shown.
+
 ### Metrics
 
 pi-spark shows session elapsed time and token-generation telemetry through Pi's native notifications. The editor border shows the total wait, for example `⏱ 47s`, and it keeps counting across turns.
@@ -183,6 +197,7 @@ All fields are optional. Each top-level feature runs with the defaults below unl
 | `resources` | `{}` | Enables the `#` session resource picker. Set it to `false` to disable the picker. |
 | `presets` | `{ [name]: Preset }` | Defines named model presets, keyed by name. |
 | `recap` | `RecapConfig` | Generates a session recap when idle or on demand. |
+| `toolDisplay` | `ToolDisplayConfig` | Compact tool rows, edit/write diffs, thinking labels, and the native user message box. |
 
 #### `CleanModeConfig`
 
@@ -197,6 +212,33 @@ All fields are optional. Each top-level feature runs with the defaults below unl
 | `animateActivity` | `true` | Animates the activity marker. |
 | `hideThinking` | `true` | Hides thinking blocks in clean mode. |
 | `hideExtensionEntries` | `true` | Collapses informational extension work entries with the run. |
+
+#### `ToolDisplayConfig`
+
+All fields are optional and fall back per field.
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Master switch. `toolDisplay: false` also disables the feature. |
+| `registerToolOverrides` | all `true` | Built-in tool ownership. Set a tool to `false` when another extension should render it. Changes apply after `/reload`. |
+| `customToolOverrides` | `{}` | Explicit opt-in rendering for extension tools. Each entry accepts `enabled`, `kind` (`generic` or `mcp`), and `outputMode` (`hidden`, `summary`, or `preview`). Boolean shorthand is accepted. |
+| `enableNativeUserMessageBox` | `true` | Draws user prompts in a bordered native box. |
+| `readOutputMode` | `hidden` | `hidden`, `summary`, or `preview` for `read` results. |
+| `searchOutputMode` | `hidden` | `hidden`, `count`, or `preview` for `grep`, `find`, and `ls`. |
+| `mcpOutputMode` | `hidden` | `hidden`, `summary`, or `preview` for MCP-style results. |
+| `previewLines` | `8` | Lines shown in collapsed preview modes; 1 to 80. |
+| `expandedPreviewMaxLines` | `4000` | Maximum lines shown after expanding a preview or diff; 0 to 20000. |
+| `bashOutputMode` | `opencode` | `opencode` (collapsed output), `summary` (line count), or `preview` (actual lines). |
+| `bashCollapsedLines` | `10` | Collapsed bash lines in `opencode` mode; 0 to 80. |
+| `diffViewMode` | `auto` | `auto`, `split`, or `unified` edit/write diffs. The legacy value `stacked` maps to `unified`. |
+| `diffIndicatorMode` | `bars` | `bars`, `classic` (`+`/`-`), or `none`. |
+| `diffSplitMinWidth` | `120` | Minimum width before `auto` prefers split diffs; 70 to 240. |
+| `diffCollapsedLines` | `24` | Diff lines shown before collapsing; 4 to 240. |
+| `diffWordWrap` | `true` | Wraps long diff lines. |
+| `showTruncationHints` | `false` | Shows truncation indicators for compacted output. |
+| `showRtkCompactionHints` | `false` | Shows RTK compaction hints when RTK metadata is present and the optimizer is available. |
+
+Set `PI_TOOL_DISPLAY_DEBUG=1` to write diagnostics to `<agent-dir>/pi-tool-display-debug.log`.
 
 #### `CreditsConfig`
 

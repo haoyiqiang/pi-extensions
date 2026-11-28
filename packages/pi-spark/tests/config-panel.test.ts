@@ -80,6 +80,25 @@ test("re-enabling within the panel retains previous settings", async () => {
   }, ["Footer:", "Enabled:", "Enabled:", "Back", "Done"]);
 });
 
+test("tool display quick settings write the toolDisplay section", async () => {
+  await fixture(async ({ ctx, global }) => {
+    await openSparkConfigPanel(ctx);
+    const config = readConfigObject(global)?.toolDisplay as Record<string, unknown>;
+    assert.equal(config.readOutputMode, "preview");
+    assert.equal(config.bashOutputMode, "opencode");
+    assert.notEqual(loadConfig(ctx).toolDisplay, false);
+  }, ["Tool display:", "readOutputMode:", "preview", "Back", "Done"]);
+});
+
+test("tool display can be disabled from the unified panel", async () => {
+  await fixture(async ({ ctx, global }) => {
+    writeJson(global, { toolDisplay: { readOutputMode: "summary" } });
+    await openSparkConfigPanel(ctx);
+    assert.equal(readConfigObject(global)?.toolDisplay, false);
+    assert.equal(loadConfig(ctx).toolDisplay, false);
+  }, ["Tool display:", "Enabled:", "Back", "Done"]);
+});
+
 test("project-owned settings write only the project file and preserve merged leaves", async () => {
   await fixture(async ({ ctx, global, project }) => {
     writeJson(global, { footer: { style: "p10k" }, metrics: false });

@@ -1,14 +1,16 @@
 {
   "name": "@kevinhao/pi-spark",
   "version": "0.30.0",
-  "description": "Pi package for a compact TUI, clean transcript, credits, presets, recap, metrics, naming, and session resources",
+  "description": "Pi package for a compact TUI, tool display, clean transcript, credits, presets, recap, metrics, naming, and session resources",
   "type": "module",
   "main": "./index.ts",
   "exports": {
-    ".": "./index.ts"
+    ".": "./index.ts",
+    "./tool-display-api-consumer": "./tool-display-api-consumer.ts"
   },
   "files": [
     "index.ts",
+    "tool-display-api-consumer.ts",
     "src",
     "themes",
     "assets",
@@ -67,7 +69,10 @@
     "resources",
     "naming",
     "autocomplete",
-    "theme"
+    "theme",
+    "tool-display",
+    "tool-rendering",
+    "diff"
   ],
   "dependencies": {
     "@grpc/grpc-js": "^1.14.4",

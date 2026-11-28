@@ -1,4 +1,5 @@
-import { cleanupSessionResources, uuidv7, type Api, type AssistantMessage, type Context, type Model } from "@earendil-works/pi-ai";
+import type { Api, AssistantMessage, Context, Model } from "@earendil-works/pi-ai";
+import { createModelRequester } from "@kevinhao/pi-utils/model-request";
 import type {
   ExtensionContext,
   SessionEntry,
@@ -137,23 +138,6 @@ export function normalizeSessionName(raw: string, maxLength = DEFAULT_TITLE_CONF
  * 像 pi-spark recap 一样走注册表发旁路请求。
  * 鉴权和 baseUrl 由 ModelRuntime.prepareRequest 解析；openai-codex 使用独立会话，避免复用主连接。
  */
-async function completeBackground(
-  ctx: Pick<ExtensionContext, "modelRegistry">,
-  model: Model<Api>,
-  context: Context,
-  options?: Parameters<ExtensionContext["modelRegistry"]["streamSimple"]>[2],
-) {
-  if (model.api !== "openai-codex-responses") {
-    return ctx.modelRegistry.streamSimple(model, context, options).result();
-  }
-  const sessionId = uuidv7();
-  try {
-    return await ctx.modelRegistry.streamSimple(model, context, { ...options, sessionId }).result();
-  } finally {
-    cleanupSessionResources(sessionId);
-  }
-}
-
 /** 调用当前 session 模型生成名称，并把鉴权、空响应和模型错误显式抛出。 */
 export async function requestSessionName({
   userMessages,
@@ -201,7 +185,7 @@ export async function requestSessionName({
   // 注入的 completion 只给测试和终端消费者替换整次请求；生产路径走注册表。
   const response = completion
     ? await completion(model, context, options)
-    : await completeBackground(ctx, model, context, options);
+    : await createModelRequester(ctx)(model, context, options);
 
   if (response.stopReason === "error" || response.stopReason === "aborted") {
     throw new Error(

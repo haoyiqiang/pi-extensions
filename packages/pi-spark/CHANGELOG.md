@@ -5,6 +5,8 @@
 ### Features
 
 * add `/config:spark`, a unified configuration panel with feature switches, common options, validated JSON editing, and project-aware persistence
+* absorb pi-tool-display compact tool rendering, edit/write diffs, thinking labels, and the native user message box; configure it with `toolDisplay` in spark.json. The feature is vendored from MasuRii/pi-tool-display under its MIT license
+* expose the tool display adapter helper at `@kevinhao/pi-spark/tool-display-api-consumer`, preserving upstream's load-order-independent interop
 * absorb pi-metrics elapsed time, TPS, TTFT, token, and cost telemetry; configure it with `metrics` in `spark.json` or `/config:metrics`
 * absorb the pi-session-resources `#` picker into the spark editor; configure it with `resources` in `spark.json` or `/config:session-resources`
 * absorb pi-clean-mode transcript folding, activity rows, action groups, commands, and shortcuts; configure it with `cleanMode` in `spark.json` or `/config:clean-mode`
@@ -15,7 +17,7 @@
 
 ### Breaking changes
 
-* consolidate all Spark configuration under `/config:spark`; remove feature-specific config commands, their aliases, and `/clean config`, while keeping clean-mode and naming settings as subpanels
+* consolidate all Spark configuration under `/config:spark`; remove feature-specific config commands, their aliases, and `/clean config`, while keeping clean-mode and naming settings as subpanels. The standalone `/tool-display` command is not registered; use `/config:spark` → Tool display instead
 * stop persisting per-turn `tps` session entries; metrics remain available through native notifications and the `tps:telemetry` event
 * remove automatic session title generation; use `pi-naming` for session and terminal names
 * remove the scrolling `write` preview; `write` display stays with `pi-extensions-tool-display`

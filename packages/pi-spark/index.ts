@@ -10,6 +10,7 @@ import { registerNamingFeature } from "./src/features/naming";
 import { registerPresets } from "./src/features/presets";
 import { registerRecap } from "./src/features/recap";
 import { registerSessionResources } from "./src/features/session-resources";
+import registerToolDisplay from "./src/features/tool-display";
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
@@ -28,6 +29,7 @@ export default function (pi: ExtensionAPI) {
   registerCleanMode(pi);
   registerCredits(pi);
   registerSessionResources(pi);
+  registerToolDisplay(pi);
   registerEditor(pi, events);
   registerFooter(pi);
   registerMetrics(pi);

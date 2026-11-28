@@ -53,6 +53,20 @@ pi install git:github.com/haoyiqiang/pi-extensions
 - `cleanMode: false` 关闭所有折叠。只有 `spark.json` 没有 `cleanMode` 时，才读取旧的 `extensions/pi-clean-mode/config.json`。
 - 如果还安装了 `npm:pi-clean-mode`，请移除，否则命令和快捷键会冲突。
 
+### 工具显示
+
+工具调用使用紧凑的 OpenCode 风格渲染。该功能从 [pi-tool-display](https://github.com/MasuRii/pi-tool-display)（MIT）并入，源码位于 `src/features/tool-display`。
+
+- `read`、`grep`、`find`、`ls`、`bash`、`edit`、`write` 使用紧凑的调用头和可配置的结果模式。
+- edit/write diff 支持左右分栏或统一布局、行号、展开后限长，以及窄面板宽度收敛。
+- MCP 工具和嘈杂的扩展工具可以通过 `customToolOverrides` 显式接入同一套渲染。
+- 其他扩展可以在不依赖加载顺序的情况下复用同一套渲染：`import { decorateToolForDisplay } from "@kevinhao/pi-spark/tool-display-api-consumer"`。Spark 加载前的装饰请求会先进入队列，加载后统一补上。
+- thinking 标签和带边框的原生用户消息框可以单独关闭。
+- 用 `/config:spark` → Tool display 调整常用模式、预设、逐工具所有权、diff 布局和用户消息框；`customToolOverrides` 及高级字段通过 JSON 编辑。
+- `toolDisplay: false` 关闭该功能。修改工具所有权后需要 `/reload`。
+- 重新加载 Spark 前请移除 `npm:pi-tool-display`，否则两边会重复注册工具覆盖。只有 spark 配置没有 `toolDisplay` 时，才只读兼容旧的 `extensions/pi-tool-display/config.json`。
+- 清爽模式与工具显示可以组合：清爽模式决定哪些行可见，工具显示负责可见行的样式。
+
 ### 指标
 
 通过 Pi 原生通知显示会话耗时和 token 生成遥测。editor 边框显示例如 `⏱ 47s` 的总等待时间，跨轮不归零。
@@ -136,10 +150,38 @@ pi remove npm:pi-naming
 | `resources` | `{}` | `#` 会话资源选择器。设为 `false` 可关闭。 |
 | `presets` | `{ [name]: Preset }` | 具名预设，每个预设必须给出 `provider`、`model`、`thinkingLevel`。 |
 | `recap` | `RecapConfig` | 空闲回顾。`idle` 接受毫秒数或 `parse-duration` 字符串，最小 5000 ms，默认 5 分钟。 |
+| `toolDisplay` | `ToolDisplayConfig` | 紧凑工具行、edit/write diff、thinking 标签和原生用户消息框。 |
 
 `CleanModeConfig` 的默认字段：`enabled: true`、`autoExpandWhileRunning: true`、`showRunHeader: true`、`enableActionGroups: true`、`showActivityArea: true`、`activityRows: 4`、`animateActivity: true`、`hideThinking: true`、`hideExtensionEntries: true`。
 
 `thinkingLevel` 的合法值：`off`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。recap 的 `thinkingLevel` 默认 `off`，并会被模型的可用等级收敛。
+
+### ToolDisplayConfig
+
+所有字段可省略，缺省值按字段回退。
+
+| 字段 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enabled` | `true` | 总开关；`toolDisplay: false` 同样关闭该功能。 |
+| `registerToolOverrides` | 全为 `true` | 内置工具所有权。某项设为 `false` 时交给其他扩展渲染；修改后需要 `/reload`。 |
+| `customToolOverrides` | `{}` | 为扩展工具显式开启渲染。每项支持 `enabled`、`kind`（`generic` 或 `mcp`）和 `outputMode`（`hidden`、`summary`、`preview`）；也接受布尔简写。 |
+| `enableNativeUserMessageBox` | `true` | 用带边框的原生组件绘制用户输入。 |
+| `readOutputMode` | `hidden` | `read` 结果模式：`hidden`、`summary` 或 `preview`。 |
+| `searchOutputMode` | `hidden` | `grep`、`find`、`ls` 结果模式：`hidden`、`count` 或 `preview`。 |
+| `mcpOutputMode` | `hidden` | MCP 风格结果模式：`hidden`、`summary` 或 `preview`。 |
+| `previewLines` | `8` | 折叠预览显示的行数，1 到 80。 |
+| `expandedPreviewMaxLines` | `4000` | 展开预览或 diff 的最大行数，0 到 20000。 |
+| `bashOutputMode` | `opencode` | `opencode`（折叠输出）、`summary`（只显示行数）或 `preview`（显示实际输出）。 |
+| `bashCollapsedLines` | `10` | `opencode` 模式下折叠显示的行数，0 到 80。 |
+| `diffViewMode` | `auto` | edit/write diff 布局：`auto`、`split` 或 `unified`；旧值 `stacked` 映射为 `unified`。 |
+| `diffIndicatorMode` | `bars` | `bars`、`classic`（`+`/`-`）或 `none`。 |
+| `diffSplitMinWidth` | `120` | `auto` 模式优先分栏的最小宽度，70 到 240。 |
+| `diffCollapsedLines` | `24` | diff 折叠前显示的行数，4 到 240。 |
+| `diffWordWrap` | `true` | 长 diff 行自动换行。 |
+| `showTruncationHints` | `false` | 为被压缩的输出显示截断提示。 |
+| `showRtkCompactionHints` | `false` | 有 RTK 元数据且检测到优化器时显示压缩提示。 |
+
+设置 `PI_TOOL_DISPLAY_DEBUG=1` 可将诊断日志写入 `<agent-dir>/pi-tool-display-debug.log`。
 
 ### NamingConfig
 

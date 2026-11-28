@@ -1,9 +1,8 @@
-import { uuidv7 } from "@earendil-works/pi-agent-core";
-import { clampThinkingLevel, cleanupSessionResources } from "@earendil-works/pi-ai";
+import { clampThinkingLevel } from "@earendil-works/pi-ai";
 
 import { formatModel } from "./format";
 
-import type { Api, AssistantMessage, Context, Model, ModelsSimpleStreamOptions, ModelThinkingLevel } from "@earendil-works/pi-ai";
+import type { Api, Model, ModelThinkingLevel } from "@earendil-works/pi-ai";
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import type { OptionalModelConfig } from "../config/model";
 
@@ -24,22 +23,6 @@ type ThinkingLevelSelection = {
   thinkingLevel: ModelThinkingLevel;
   warning: string | undefined;
 };
-
-/**
- * Completes a one-shot background request, using an isolated session for OpenAI Codex models.
- * See [the investigation](../../docs/background-model-calls-and-openai-codex-sessions.md).
- */
-export async function completeBackground(ctx: ExtensionContext, model: Model<Api>, context: Context, options?: ModelsSimpleStreamOptions): Promise<AssistantMessage> {
-  if (model.api !== "openai-codex-responses") return ctx.modelRegistry.streamSimple(model, context, options).result();
-
-  const sessionId = uuidv7();
-
-  try {
-    return await ctx.modelRegistry.streamSimple(model, context, { ...options, sessionId }).result();
-  } finally {
-    cleanupSessionResources(sessionId);
-  }
-}
 
 /**
  * Resolves the model and thinking level for a background feature (recap).

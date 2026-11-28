@@ -17,6 +17,7 @@ const FEATURES: Record<Feature, string> = {
   presets: "Model presets",
   recap: "Recap",
   resources: "Session resources",
+  toolDisplay: "Tool display",
 };
 
 interface Choice {
@@ -31,7 +32,7 @@ async function select(ctx: ExtensionCommandContext, title: string, choices: Choi
 
 function enabled(key: Feature, value: SparkConfig[Feature]): boolean {
   if (value === false) return false;
-  if (key === "cleanMode" || key === "resources") return !("enabled" in value) || value.enabled !== false;
+  if (key === "cleanMode" || key === "resources" || key === "toolDisplay") return !("enabled" in value) || value.enabled !== false;
   return true;
 }
 
@@ -47,11 +48,17 @@ function quickSettings(key: Feature): Array<{ field: string; values: string[]; f
   ];
   if (key === "metrics") return [{ field: "display", values: ["on-stop", "live"], fallback: "on-stop" }];
   if (key === "recap") return [{ field: "thinkingLevel", values: ["off", "minimal", "low", "medium", "high", "xhigh", "max"], fallback: "off" }];
+  if (key === "toolDisplay") return [
+    { field: "readOutputMode", values: ["hidden", "summary", "preview"], fallback: "hidden" },
+    { field: "searchOutputMode", values: ["hidden", "count", "preview"], fallback: "hidden" },
+    { field: "bashOutputMode", values: ["opencode", "summary", "preview"], fallback: "opencode" },
+    { field: "diffViewMode", values: ["auto", "split", "unified"], fallback: "auto" },
+  ];
   return [];
 }
 
 /** Edits the project-owned feature when present, otherwise the global feature. */
-export async function openSparkConfigPanel(ctx: ExtensionCommandContext): Promise<void> {
+export async function openSparkConfigPanel(ctx: ExtensionCommandContext, pi?: ExtensionAPI): Promise<void> {
   if (!ctx.hasUI) {
     ctx.ui.notify(`/${COMMAND} requires interactive mode.`, "warning");
     return;
@@ -95,7 +102,7 @@ export async function openSparkConfigPanel(ctx: ExtensionCommandContext): Promis
         const choice = await select(ctx, `${FEATURES[key]} · ${path}`, [
           { id: "toggle", label: `Enabled: ${isEnabled ? "on" : "off"}` },
           ...settings.map((setting) => ({ id: setting.field, label: `${setting.field}: ${object[setting.field] ?? setting.fallback}` })),
-          ...(key === "naming" || (key === "cleanMode" && ctx.mode === "tui")
+          ...(key === "naming" || ((key === "cleanMode" || key === "toolDisplay") && ctx.mode === "tui")
             ? [{ id: "details", label: "Detailed settings…" }] : []),
           { id: "edit", label: "Edit all settings (JSON)…" },
           { id: "reset", label: "Reset settings…" },
@@ -107,7 +114,7 @@ export async function openSparkConfigPanel(ctx: ExtensionCommandContext): Promis
             if (save(key, false)) previous.set(key, value);
           } else {
             const next = previous.get(key) ?? (value === false ? {} : value);
-            save(key, key === "cleanMode" || key === "resources" ? { ...next as object, enabled: true } : next);
+            save(key, key === "cleanMode" || key === "resources" || key === "toolDisplay" ? { ...next as object, enabled: true } : next);
           }
         } else if (choice === "details" && key === "cleanMode") {
           await openCleanModeConfigPanel(ctx, {
@@ -116,6 +123,21 @@ export async function openSparkConfigPanel(ctx: ExtensionCommandContext): Promis
               return featureSchemas.cleanMode.parse(current === false ? { enabled: false } : current);
             },
             onChange: (next) => { save("cleanMode", next); },
+          });
+        } else if (choice === "details" && key === "toolDisplay") {
+          const [{ openSettingsModal }, { detectToolDisplayCapabilities }] = await Promise.all([
+            import("../features/tool-display/config-modal.ts"),
+            import("../features/tool-display/capabilities.ts"),
+          ]);
+          await openSettingsModal(ctx, {
+            getConfig: () => {
+              const current = loadConfig(ctx).toolDisplay;
+              return featureSchemas.toolDisplay.parse(current === false ? { enabled: false } : current);
+            },
+            setConfig: (next) => { save("toolDisplay", next); },
+            getCapabilities: () => pi
+              ? detectToolDisplayCapabilities(pi, ctx.cwd)
+              : { hasMcpTooling: false, hasRtkOptimizer: false },
           });
         } else if (choice === "details" && key === "naming") {
           await openNamingConfigPanel(ctx, {
@@ -163,6 +185,6 @@ export async function openSparkConfigPanel(ctx: ExtensionCommandContext): Promis
 export function registerSparkConfigCommand(pi: ExtensionAPI): void {
   pi.registerCommand(COMMAND, {
     description: "Configure Spark features and settings",
-    handler: async (_args, ctx) => openSparkConfigPanel(ctx),
+    handler: async (_args, ctx) => openSparkConfigPanel(ctx, pi),
   });
 }

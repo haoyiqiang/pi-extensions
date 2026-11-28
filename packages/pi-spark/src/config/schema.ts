@@ -9,6 +9,7 @@ import { namingConfigSchema } from "../features/naming/config";
 import { presetsConfigSchema } from "../features/presets/config";
 import { recapConfigSchema } from "../features/recap/config";
 import { resourcesConfigSchema } from "../features/session-resources/config";
+import { toolDisplayConfigSchema } from "../features/tool-display/config";
 
 /**
  * Raw option shape for each feature. The enable/disable/default policy lives in `loadConfig`:
@@ -25,6 +26,7 @@ export const featureSchemas = {
   presets: presetsConfigSchema,
   recap: recapConfigSchema,
   resources: resourcesConfigSchema,
+  toolDisplay: toolDisplayConfigSchema,
 } as const;
 
 /** Raw values accepted in spark.json; schema defaults have not been applied yet. */
