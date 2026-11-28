@@ -1,6 +1,6 @@
 {
   "name": "@kevinhao/pi-spark",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "description": "Pi package for a compact TUI, tool display, clean transcript, credits, presets, recap, metrics, naming, and session resources",
   "type": "module",
   "main": "./index.ts",
@@ -82,7 +82,7 @@
     "parse-duration": "^2.1.8",
     "pretty-ms": "^9.3.0",
     "zod": "^4.4.3",
-    "@kevinhao/pi-utils": "^0.1.0"
+    "@kevinhao/pi-utils": "^0.2.0"
   },
   "peerDependencies": {
     "@earendil-works/pi-agent-core": ">=0.87.0 <1.0.0",

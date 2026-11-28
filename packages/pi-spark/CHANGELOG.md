@@ -22,6 +22,20 @@
 * remove automatic session title generation; use `pi-naming` for session and terminal names
 * remove the scrolling `write` preview; `write` display stays with `pi-extensions-tool-display`
 
+## [0.31.0](https://github.com/haoyiqiang/pi-extensions/compare/pi-spark-v0.30.0...pi-spark-v0.31.0) (2026-11-28)
+
+
+### Features
+
+* **pi-spark:** add tool display and reuse shared model requests ([462146a](https://github.com/haoyiqiang/pi-extensions/commit/462146a87e0c4efc3a30d921f641f5721b1e2817))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @kevinhao/pi-utils bumped from ^0.1.0 to ^0.2.0
+
 ## [0.30.0](https://github.com/haoyiqiang/pi-extensions/compare/pi-spark-v0.29.0...pi-spark-v0.30.0) (2026-11-01)
 
 
